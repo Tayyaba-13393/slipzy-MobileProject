@@ -1,11 +1,12 @@
 import { FontAwesome } from "@expo/vector-icons";
-import { router } from "expo-router";
+import { useRouter } from "expo-router";
 import { useContext, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { Alert, Pressable, StyleSheet, Text, View, } from "react-native";
 import Input from "../../components/Input";
 import { AuthContext } from "../../context/AuthContext";
 export default function Login() {
+    const router = useRouter();
   const { signIn } = useContext(AuthContext);
   const [showPassword, setShowPassword] = useState(false);
   const { control, handleSubmit } = useForm({
@@ -20,7 +21,9 @@ export default function Login() {
         data.email.trim().toLowerCase(),
         data.password
       );
+      router.replace("/dashboard");
       Alert.alert("Success", "You have logged in successfully.");
+     router.replace("/dashboard");
     } catch (error) {
       Alert.alert("Login Failed", error.message);
     }
@@ -60,7 +63,6 @@ export default function Login() {
             />
           )}
         />
-
         <Controller
           control={control}
           name="password"

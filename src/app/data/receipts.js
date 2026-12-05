@@ -1,0 +1,42 @@
+export const receipts = [
+  {
+    id: "1",
+    store: "Samsung Store",
+    itemName: "Mobile Phone",
+    date: "2026-11-15",
+    total: 85000,
+    color: "#C2D1F7",
+  },
+  {
+    id: "2",
+    store: "Tech Store",
+    itemName: "Headphones",
+    date: "2026-11-20",
+    total: 45000,
+    color: "#F8BBE4",
+  },
+  {
+    id: "3",
+    store: "Book Haven",
+    itemName: "Design Systems Book",
+    date: "2026-10-12",
+    total: 3800,
+    color: "#FBE073",
+  },
+  {
+    id: "4",
+    store: "Green Mart",
+    itemName: "Desk Lamp",
+    date: "2026-10-04",
+    total: 14700,
+    color: "#98AC63",
+  },
+  {
+    id: "5",
+    store: "Studio Gear",
+    itemName: "USB-C Hub",
+    date: "2026-09-18",
+    total: 12400,
+    color: "#C2D1F7",
+  },
+];
