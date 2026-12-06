@@ -1,4 +1,3 @@
-
 import { FontAwesome } from "@expo/vector-icons";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 export default function ReceiptCard({ receipt, onPress }) {
@@ -10,13 +9,12 @@ export default function ReceiptCard({ receipt, onPress }) {
     >
       <View style={styles.topRow}>
         <View style={styles.storeSection}>
-          <View
-            style={[
-              styles.iconBox,
-              { backgroundColor: receipt.color },
-            ]}
-          >
-            <FontAwesome name="file-text-o" size={15} color="#141414" />
+          <View style={styles.iconBox}>
+            <FontAwesome
+              name="file-text-o"
+              size={15}
+              color="#607F95"
+            />
           </View>
           <View style={styles.details}>
             <Text style={styles.storeName}>
@@ -37,7 +35,11 @@ export default function ReceiptCard({ receipt, onPress }) {
         </Text>
         <View style={styles.viewDetails}>
           <Text style={styles.viewText}>View details</Text>
-          <FontAwesome name="chevron-right" size={12} color="#141414" />
+          <FontAwesome
+            name="chevron-right"
+            size={12}
+            color="#607F95"
+          />
         </View>
       </View>
     </TouchableOpacity>
@@ -45,7 +47,7 @@ export default function ReceiptCard({ receipt, onPress }) {
 }
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#FFF",
     borderRadius: 16,
     padding: 16,
     marginBottom: 12,
@@ -68,6 +70,7 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 10,
+    backgroundColor: "#E4EBF0",
     alignItems: "center",
     justifyContent: "center",
   },

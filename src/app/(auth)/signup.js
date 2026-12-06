@@ -178,7 +178,7 @@ export default function Signup() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: "#FBE073",
+    backgroundColor: "#95c7e0",
   },
   content: {
     flexGrow: 1,
@@ -215,7 +215,7 @@ const styles = StyleSheet.create({
     padding: 5,
   },
   button: {
-    backgroundColor: "#da93d6",
+    backgroundColor: "#141414",
     paddingVertical: 15,
     borderRadius: 30,
     flexDirection: "row",
@@ -239,7 +239,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   link: {
-    color: "#da93d6",
+    color: "#141414",
     fontSize: 13,
     fontWeight: "bold",
   },

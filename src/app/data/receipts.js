@@ -6,6 +6,9 @@ export const receipts = [
     date: "2026-11-15",
     total: 85000,
     color: "#C2D1F7",
+    category: "Warranty",
+    dueDate: "2026-12-08",
+    isCompleted: false,
   },
   {
     id: "2",
@@ -14,6 +17,9 @@ export const receipts = [
     date: "2026-11-20",
     total: 45000,
     color: "#F8BBE4",
+    category: "Return",
+    dueDate: "2026-12-11",
+    isCompleted: false,
   },
   {
     id: "3",
@@ -22,6 +28,9 @@ export const receipts = [
     date: "2026-10-12",
     total: 3800,
     color: "#FBE073",
+    category: "Return",
+    dueDate: "2026-12-20",
+    isCompleted: false,
   },
   {
     id: "4",
@@ -30,6 +39,9 @@ export const receipts = [
     date: "2026-10-04",
     total: 14700,
     color: "#98AC63",
+    category: "Warranty",
+    dueDate: "2026-12-25",
+    isCompleted: false,
   },
   {
     id: "5",
@@ -38,5 +50,8 @@ export const receipts = [
     date: "2026-09-18",
     total: 12400,
     color: "#C2D1F7",
+    category: "Warranty",
+    dueDate: "2026-12-30",
+    isCompleted: false,
   },
 ];

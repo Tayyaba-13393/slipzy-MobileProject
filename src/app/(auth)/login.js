@@ -21,9 +21,9 @@ export default function Login() {
         data.email.trim().toLowerCase(),
         data.password
       );
-      router.replace("/dashboard");
+      router.replace("/(tabs)/home ");
       Alert.alert("Success", "You have logged in successfully.");
-     router.replace("/dashboard");
+     router.replace("/(tabs)/home");
     } catch (error) {
       Alert.alert("Login Failed", error.message);
     }
@@ -31,7 +31,7 @@ export default function Login() {
   return (
     <View style={styles.screen}>
       <View style={styles.header}>
-        <Pressable onPress={() => router.push("/")}>
+        <Pressable onPress={() => router.push("/home")}>
           <FontAwesome name="chevron-left" size={18} color="#141414" />
         </Pressable>
       </View>
@@ -122,7 +122,7 @@ export default function Login() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: "#FBE073",
+    backgroundColor: "#95c7e0",
     paddingHorizontal: 25,
     paddingTop: 55,
   },
@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
     padding: 5,
   },
   button: {
-    backgroundColor: "#da93d6",
+    backgroundColor: "#141414",
     paddingVertical: 15,
     borderRadius: 30,
     flexDirection: "row",
@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   link: {
-    color: "#da93d6",
+    color: "#141414",
     fontSize: 13,
     fontWeight: "bold",
   },

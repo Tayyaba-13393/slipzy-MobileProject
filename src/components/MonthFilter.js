@@ -1,13 +1,10 @@
-
 import { ScrollView, StyleSheet, Text, TouchableOpacity } from "react-native";
-
 const months = [
   { label: "All", value: "all" },
   { label: "Nov 2026", value: "2026-11" },
   { label: "Oct 2026", value: "2026-10" },
   { label: "Sep 2026", value: "2026-09" },
 ];
-
 export default function MonthFilter({ selectedMonth, onSelectMonth }) {
   return (
     <ScrollView
@@ -17,7 +14,6 @@ export default function MonthFilter({ selectedMonth, onSelectMonth }) {
     >
       {months.map((month) => {
         const isSelected = selectedMonth === month.value;
-
         return (
           <TouchableOpacity
             key={month.value}
@@ -41,7 +37,6 @@ export default function MonthFilter({ selectedMonth, onSelectMonth }) {
     </ScrollView>
   );
 }
-
 const styles = StyleSheet.create({
   container: {
     paddingVertical: 8,
