@@ -6,7 +6,7 @@ import { Alert, Pressable, StyleSheet, Text, View, } from "react-native";
 import Input from "../../components/Input";
 import { AuthContext } from "../../context/AuthContext";
 export default function Login() {
-    const router = useRouter();
+  const router = useRouter();
   const { signIn } = useContext(AuthContext);
   const [showPassword, setShowPassword] = useState(false);
   const { control, handleSubmit } = useForm({
@@ -15,19 +15,26 @@ export default function Login() {
       password: "",
     },
   });
-  async function onSubmit(data) {
-    try {
-      await signIn(
-        data.email.trim().toLowerCase(),
-        data.password
-      );
-      router.replace("/(tabs)/home ");
-      Alert.alert("Success", "You have logged in successfully.");
-     router.replace("/(tabs)/home");
-    } catch (error) {
-      Alert.alert("Login Failed", error.message);
-    }
+async function onSubmit(data) {
+  try {
+    await signIn(data.email.trim().toLowerCase());
+
+    Alert.alert(
+      "Success",
+      "You have logged in successfully."
+    );
+
+    router.replace("/(tabs)/home");
+  } catch (error) {
+    Alert.alert("Login Failed", error.message);
   }
+}
+  const handleForgotPassword = () => {
+    Alert.alert(
+      "Password Recovery",
+      "Password recovery will be added later."
+    );
+  };
   return (
     <View style={styles.screen}>
       <View style={styles.header}>
@@ -97,7 +104,14 @@ export default function Login() {
             </View>
           )}
         />
-
+        <Pressable
+          style={styles.forgotPassword}
+          onPress={handleForgotPassword}
+        >
+          <Text style={styles.forgotPasswordText}>
+            Forgot Password?
+          </Text>
+        </Pressable>
         <Pressable
           style={styles.button}
           onPress={handleSubmit(onSubmit)}
@@ -182,5 +196,17 @@ const styles = StyleSheet.create({
     color: "#141414",
     fontSize: 13,
     fontWeight: "bold",
+  },
+  forgotPassword: {
+    alignSelf: "flex-end",
+    marginTop: 5,
+    marginBottom: 5,
+    paddingVertical: 5,
+  },
+
+  forgotPasswordText: {
+    color: "#141414",
+    fontSize: 13,
+    fontWeight: "600",
   },
 });

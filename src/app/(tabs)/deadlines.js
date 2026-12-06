@@ -10,22 +10,57 @@ import {
 import DeadlineCard from "../../components/DeadlineCard";
 import Header from "../../components/Header";
 import { useReceipts } from "../../hooks/useReceipts";
-
 const getDaysLeft = (date) => {
+  if (!date) return null;
+  const [year, month, day] = date.split("-").map(Number);
+  const deadline = new Date(year, month - 1, day);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   return Math.ceil(
-    (new Date(`${date}T00:00:00`) - today) / 86400000
+    (deadline - today) / 86400000
   );
 };
 export default function Deadlines() {
   const { data, loading, error } = useReceipts();
   const deadlines = data
-    .filter((item) => item.dueDate)
-    .sort(
-      (a, b) =>
-        getDaysLeft(a.dueDate) - getDaysLeft(b.dueDate)
-    );
+  .flatMap((receipt) => {
+    const items = [];
+
+    if (receipt.warrantyDate || receipt.dueDate) {
+      items.push({
+        ...receipt,
+        id: `${receipt.id}-warranty`,
+        category: "Warranty",
+        dueDate: receipt.warrantyDate || receipt.dueDate,
+      });
+    }
+
+    if (receipt.returnDate) {
+      items.push({
+        ...receipt,
+        id: `${receipt.id}-return`,
+        category: "Return",
+        dueDate: receipt.returnDate,
+      });
+    }
+
+    return items;
+  })
+  .map((item) => {
+    const daysLeft = getDaysLeft(item.dueDate);
+
+    return {
+      ...item,
+      daysLeft,
+      status:
+        daysLeft < 0
+          ? "Passed"
+          : daysLeft <= 7
+          ? "Due soon"
+          : "Active",
+    };
+  })
+  .sort((a, b) => a.daysLeft - b.daysLeft);
   return (
     <View style={styles.container}>
       <Header />

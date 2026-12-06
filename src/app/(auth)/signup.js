@@ -17,19 +17,21 @@ export default function Signup() {
       confirmPassword: "",
     },
   });
-  async function onSubmit(data) {
-    try {
-      await signUp(
-        data.name.trim(),
-        data.email.trim().toLowerCase(),
-        data.password
-      );
-      Alert.alert("Success", "Your account has been created.");
-      router.replace("/login");
-    } catch (error) {
-      Alert.alert("Signup Failed", error.message);
-    }
+async function onSubmit(data) {
+  try {
+    await signIn(data.email.trim().toLowerCase());
+
+    Alert.alert(
+      "Success",
+      "Your account has been created successfully."
+    );
+
+    router.replace("/(tabs)/home");
+  } catch (error) {
+    Alert.alert("Signup Failed", error.message);
   }
+}
+
   return (
     <ScrollView
       style={styles.screen}

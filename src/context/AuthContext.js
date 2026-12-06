@@ -1,28 +1,78 @@
-import { createContext, useState } from "react";
+
+import * as SecureStore from "expo-secure-store";
+import { createContext, useEffect, useState } from "react";
+import { Platform } from "react-native";
+
 export const AuthContext = createContext(null);
+
+const KEY = "session";
+const isWeb = Platform.OS === "web";
+
+// Read saved user
+async function readUser() {
+  const raw = isWeb
+    ? localStorage.getItem(KEY)
+    : await SecureStore.getItemAsync(KEY);
+
+  return raw ? JSON.parse(raw) : null;
+}
+
+// Save user
+async function writeUser(user) {
+  const raw = JSON.stringify(user);
+
+  if (isWeb) localStorage.setItem(KEY, raw);
+  else await SecureStore.setItemAsync(KEY, raw);
+}
+
+// Remove user
+async function removeUser() {
+  if (isWeb) localStorage.removeItem(KEY);
+  else await SecureStore.deleteItemAsync(KEY);
+}
+
 export function AuthProvider({ children }) {
-  const [registeredUser, setRegisteredUser] = useState(null);
-  async function signUp(name, email, password) {
-    setRegisteredUser({
-      name,
-      email,
-      password,
-    });
+  const [user, setUser] = useState(null);
+  const [checking, setChecking] = useState(true);
+
+  // Restore session
+  useEffect(() => {
+    readUser()
+      .then(setUser)
+      .catch(() => {})
+      .finally(() => setChecking(false));
+  }, []);
+
+  // Dummy login: any email and password
+  async function signIn(email) {
+    const normalizedEmail = email.trim().toLowerCase();
+
+    const newUser = {
+      name: normalizedEmail.split("@")[0],
+      email: normalizedEmail,
+    };
+
+    await writeUser(newUser);
+    setUser(newUser);
+
+    return newUser;
   }
-  async function signIn(email, password) {
-    if (!registeredUser) {
-      throw new Error("Please create an account first.");
-    }
-    if (
-      email !== registeredUser.email ||
-      password !== registeredUser.password
-    ) {
-      throw new Error("Incorrect email or password.");
-    }
-    return registeredUser;
+
+  // Logout
+  async function signOut() {
+    await removeUser();
+    setUser(null);
   }
+
   return (
-    <AuthContext.Provider value={{ signUp, signIn }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        checking,
+        signIn,
+        signOut,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

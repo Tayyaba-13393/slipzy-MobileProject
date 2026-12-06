@@ -10,17 +10,23 @@ export default function DeadlineCard({ item, daysLeft }) {
     : urgent
     ? ["Due soon", styles.dueSoon]
     : ["Active", styles.active];
-  const remaining = () => {
-    const days = Math.abs(daysLeft);
-    if (daysLeft === 0) return "Today";
-    if (days < 30) {
-      return expired ? `${days} days ago` : `${days} days left`;
-    }
-    const months = Math.floor(days / 30);
+    const remaining = () => {
+  const days = Math.abs(daysLeft);
+
+  if (daysLeft === 0) return "Today";
+
+  if (days < 30) {
     return expired
-      ? `${months} months ago`
-      : `${months} month${months > 1 ? "s" : ""} left`;
-  };
+      ? `${days} days ago`
+      : `${days} days left`;
+  }
+
+  const months = Math.floor(days / 30);
+
+  return expired
+    ? `${months} month${months > 1 ? "s" : ""} ago`
+    : `${months} month${months > 1 ? "s" : ""} left`;
+};
   const date = new Date(`${item.dueDate}T00:00:00`)
     .toLocaleDateString("en-GB", {
       day: "numeric",
