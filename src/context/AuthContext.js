@@ -1,4 +1,3 @@
-
 import * as SecureStore from "expo-secure-store";
 import { createContext, useEffect, useState } from "react";
 import { Platform } from "react-native";
@@ -35,7 +34,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [checking, setChecking] = useState(true);
 
-  // Restore session
+  // Restore saved session
   useEffect(() => {
     readUser()
       .then(setUser)
@@ -43,7 +42,18 @@ export function AuthProvider({ children }) {
       .finally(() => setChecking(false));
   }, []);
 
-  // Dummy login: any email and password
+  // Dummy sign up
+  async function signUp(name, email) {
+    const newUser = {
+      name: name.trim(),
+      email: email.trim().toLowerCase(),
+    };
+
+    await writeUser(newUser);
+    setUser(newUser);
+  }
+
+  // Dummy sign in
   async function signIn(email) {
     const normalizedEmail = email.trim().toLowerCase();
 
@@ -54,11 +64,9 @@ export function AuthProvider({ children }) {
 
     await writeUser(newUser);
     setUser(newUser);
-
-    return newUser;
   }
 
-  // Logout
+  // Sign out
   async function signOut() {
     await removeUser();
     setUser(null);
@@ -69,6 +77,7 @@ export function AuthProvider({ children }) {
       value={{
         user,
         checking,
+        signUp,
         signIn,
         signOut,
       }}

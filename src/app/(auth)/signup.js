@@ -9,7 +9,7 @@ export default function Signup() {
   const { signUp } = useContext(AuthContext);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const {control,handleSubmit,getValues,} = useForm({
+  const { control, handleSubmit, getValues, } = useForm({
     defaultValues: {
       name: "",
       email: "",
@@ -17,20 +17,27 @@ export default function Signup() {
       confirmPassword: "",
     },
   });
-async function onSubmit(data) {
-  try {
-    await signIn(data.email.trim().toLowerCase());
+  async function onSubmit(data) {
+    try {
+      await signUp(
+        data.name,
+        data.email
+      );
 
-    Alert.alert(
-      "Success",
-      "Your account has been created successfully."
-    );
-
-    router.replace("/(tabs)/home");
-  } catch (error) {
-    Alert.alert("Signup Failed", error.message);
+      Alert.alert(
+        "Success",
+        "Your account has been created successfully.",
+        [
+          {
+            text: "OK",
+            onPress: () => router.replace("/(auth)/login"),
+          },
+        ]
+      );
+    } catch (error) {
+      Alert.alert("Signup Failed", error.message);
+    }
   }
-}
 
   return (
     <ScrollView
